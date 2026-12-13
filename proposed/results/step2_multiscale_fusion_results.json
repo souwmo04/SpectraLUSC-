@@ -1,0 +1,12 @@
+{
+  "step": "Step 2 - Multi-Scale Fusion (FIXED: residual + reduced dropout)",
+  "modules_added": "Multi-Scale Spectral-Spatial Fusion (residual connection added)",
+  "val_accuracy": 0.636,
+  "val_precision": 0.5857362571617075,
+  "val_recall": 0.5970833333333333,
+  "val_f1": 0.5872962837570346,
+  "tumor_cell_f1": 0.22841965471447542,
+  "training_time_sec": 88.4336986541748,
+  "total_params": 163714,
+  "decision": "DISCARD/REVISE"
+}

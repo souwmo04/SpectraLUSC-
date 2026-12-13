@@ -1,0 +1,12 @@
+{
+  "step": "Step 0 - Baseline",
+  "modules_added": "none",
+  "val_accuracy": 0.7276666666666667,
+  "val_precision": 0.6657939474014621,
+  "val_recall": 0.6581250000000001,
+  "val_f1": 0.6599762458434236,
+  "tumor_cell_f1": 0.27702702702702703,
+  "training_time_sec": 27.558209657669067,
+  "total_params": 109444,
+  "model_size_mb": 0.4174957275390625
+}

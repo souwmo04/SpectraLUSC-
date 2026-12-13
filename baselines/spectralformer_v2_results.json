@@ -1,0 +1,31 @@
+{
+  "model": "SpectralFormer",
+  "config": {
+    "epochs": 50,
+    "batch_size": 256,
+    "lr": 5e-05,
+    "optimizer": "Adam",
+    "loss": "Weighted CrossEntropy",
+    "seed": 42
+  },
+  "without_augmentation": {
+    "best_val_acc": 0.7583333333333333,
+    "test_accuracy": 0.7271428571428571,
+    "test_precision": 0.6552128622000518,
+    "test_recall": 0.6525892857142858,
+    "test_f1": 0.6503285349898368,
+    "tumor_cell_f1": 0.2776831345826235,
+    "training_time_sec": 32.9918851852417,
+    "total_params": 109444,
+    "model_size_mb": 0.4174957275390625
+  },
+  "with_augmentation": {
+    "best_val_acc": 0.7726666666666666,
+    "test_accuracy": 0.7564285714285715,
+    "test_precision": 0.6892461922805518,
+    "test_recall": 0.6743750000000001,
+    "test_f1": 0.6776494358391539,
+    "tumor_cell_f1": 0.31010452961672474,
+    "training_time_sec": 79.08456516265869
+  }
+}

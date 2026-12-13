@@ -1,0 +1,8 @@
+{
+  "best_configuration": "5. + SWA + SAM Loss + TTA + LoRA",
+  "test_accuracy": 0.6812857142857143,
+  "test_precision": 0.6361560000460792,
+  "test_recall": 0.6673511904761904,
+  "test_f1_macro": 0.6412720950162564,
+  "test_tumor_cell_f1": 0.3806416530723219
+}

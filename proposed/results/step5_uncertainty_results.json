@@ -1,0 +1,8 @@
+{
+  "step": "Step 5 - Uncertainty Estimation (MC Dropout)",
+  "modules_added": "MC Dropout applied to Step 0 baseline at inference time",
+  "val_accuracy_mc_averaged": 0.7263333333333334,
+  "mean_entropy_correct": 0.7636949419975281,
+  "mean_entropy_incorrect": 0.952873706817627,
+  "separates_correct_incorrect": true
+}

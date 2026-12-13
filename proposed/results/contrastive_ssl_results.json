@@ -1,0 +1,13 @@
+{
+  "step": "Contrastive Self-Supervised Pretraining + Fine-tune",
+  "modules_added": "NT-Xent contrastive pretraining (30 epochs, unlabeled) + supervised fine-tuning",
+  "val_accuracy": 0.7083333333333334,
+  "val_precision": 0.6345056495766734,
+  "val_recall": 0.6294444444444445,
+  "val_f1": 0.6290240138973974,
+  "tumor_cell_f1": 0.19729206963249515,
+  "training_time_sec": 35.11046767234802,
+  "pretrain_time_sec": 507.48345971107483,
+  "total_params": 109444,
+  "decision": "DISCARD (pretraining did not help)"
+}

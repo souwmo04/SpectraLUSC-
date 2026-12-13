@@ -1,0 +1,23 @@
+{
+  "model": "SpectralFormer",
+  "without_augmentation": {
+    "best_val_acc": 0.7666666666666667,
+    "test_accuracy": 0.7294285714285714,
+    "test_precision": 0.6572106808293425,
+    "test_recall": 0.6492559523809524,
+    "test_f1": 0.6484108411703386,
+    "tumor_cell_f1": 0.2735,
+    "training_time_sec": 120.48347520828247,
+    "total_params": 109444,
+    "model_size_mb": 0.4174957275390625
+  },
+  "with_augmentation": {
+    "best_val_acc": 0.7743333333333333,
+    "test_accuracy": 0.7311428571428571,
+    "test_precision": 0.6595210354137402,
+    "test_recall": 0.6629761904761905,
+    "test_f1": 0.6597571675840173,
+    "tumor_cell_f1": 0.2949,
+    "training_time_sec": 246.864027261734
+  }
+}

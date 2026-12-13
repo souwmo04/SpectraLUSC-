@@ -1,0 +1,7 @@
+{
+  "test_accuracy": 0.686,
+  "test_precision": 0.6382590043215894,
+  "test_recall": 0.661875,
+  "test_f1_macro": 0.6432270225727756,
+  "test_tumor_cell_f1": 0.3544587773415592
+}

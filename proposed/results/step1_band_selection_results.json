@@ -1,0 +1,12 @@
+{
+  "step": "Step 1 - Band Selection (FIXED init)",
+  "modules_added": "Adaptive Spectral Band Selection (identity-init fix applied)",
+  "val_accuracy": 0.706,
+  "val_precision": 0.6319196462092883,
+  "val_recall": 0.6364583333333333,
+  "val_f1": 0.632806221170676,
+  "tumor_cell_f1": 0.21176470588235294,
+  "training_time_sec": 34.30917167663574,
+  "total_params": 109901,
+  "decision": "DISCARD/REVISE"
+}

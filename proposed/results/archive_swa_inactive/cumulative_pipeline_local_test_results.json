@@ -1,0 +1,105 @@
+{
+  "final_row": "1. Baseline",
+  "use_tta": false,
+  "test_acc": 0.6418571428571429,
+  "test_macro_f1": 0.6113175606449099,
+  "test_tumor_f1": 0.3660130718954248,
+  "per_class": {
+    "Non-Cell": {
+      "precision": 0.8362892223738063,
+      "recall": 0.6567857142857143,
+      "f1": 0.735747149429886
+    },
+    "Non-Tumor": {
+      "precision": 0.692144373673036,
+      "recall": 0.4657142857142857,
+      "f1": 0.5567890691716482
+    },
+    "Tumor": {
+      "precision": 0.26332288401253917,
+      "recall": 0.6,
+      "f1": 0.3660130718954248
+    },
+    "Background": {
+      "precision": 0.7005019520356943,
+      "recall": 0.8971428571428571,
+      "f1": 0.7867209520826809
+    }
+  },
+  "confusion_matrix": [
+    [
+      1839,
+      224,
+      219,
+      518
+    ],
+    [
+      151,
+      978,
+      953,
+      18
+    ],
+    [
+      78,
+      201,
+      420,
+      1
+    ],
+    [
+      131,
+      10,
+      3,
+      1256
+    ]
+  ],
+  "val_table": [
+    {
+      "Row": "1. Baseline",
+      "Val Acc": 0.696,
+      "Val Macro F1": 0.6354,
+      "Tumor F1": 0.2461,
+      "Params": 109444,
+      "Trainable": 109444
+    },
+    {
+      "Row": "2. + SWA",
+      "Val Acc": 0.7257,
+      "Val Macro F1": 0.6204,
+      "Tumor F1": 0.132,
+      "Params": 109444,
+      "Trainable": 109444
+    },
+    {
+      "Row": "3. + SWA + SAM Loss",
+      "Val Acc": 0.7237,
+      "Val Macro F1": 0.6376,
+      "Tumor F1": 0.2032,
+      "Params": 109444,
+      "Trainable": 109444
+    },
+    {
+      "Row": "4. + TTA",
+      "Val Acc": 0.7207,
+      "Val Macro F1": 0.6329,
+      "Tumor F1": 0.1901,
+      "Params": 109444,
+      "Trainable": 109444
+    },
+    {
+      "Row": "5. + LoRA (no TTA)",
+      "Val Acc": 0.738,
+      "Val Macro F1": 0.6475,
+      "Tumor F1": 0.2117,
+      "Params": 115588,
+      "Trainable": 6532
+    },
+    {
+      "Row": "5. + LoRA (+ TTA)",
+      "Val Acc": 0.738,
+      "Val Macro F1": 0.6427,
+      "Tumor F1": 0.1882,
+      "Params": 115588,
+      "Trainable": 6532
+    }
+  ]
+}

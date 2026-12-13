@@ -1,0 +1,62 @@
+[
+  {
+    "config": "Baseline",
+    "val_accuracy": 0.7143333333333334,
+    "val_precision": 0.6294922506580066,
+    "val_recall": 0.6459027777777777,
+    "val_f1_macro": 0.6301114501524792,
+    "tumor_cell_f1": 0.2035225048923679,
+    "training_time_sec": 30.551213026046753,
+    "total_params": 109444
+  },
+  {
+    "config": "+ Mixup",
+    "val_accuracy": 0.7123333333333334,
+    "val_precision": 0.6361794841251771,
+    "val_recall": 0.6204861111111111,
+    "val_f1_macro": 0.6174335458302957,
+    "tumor_cell_f1": 0.18222222222222223,
+    "training_time_sec": 28.81873059272766,
+    "total_params": 109444
+  },
+  {
+    "config": "+ SWA",
+    "val_accuracy": 0.732,
+    "val_precision": 0.668157594047498,
+    "val_recall": 0.6670833333333334,
+    "val_f1_macro": 0.6551390501382464,
+    "tumor_cell_f1": 0.2631578947368421,
+    "training_time_sec": 31.80978512763977,
+    "total_params": 109444
+  },
+  {
+    "config": "+ TTA",
+    "val_accuracy": 0.738,
+    "val_precision": 0.6591599863991259,
+    "val_recall": 0.6623611111111112,
+    "val_f1_macro": 0.6559158965819454,
+    "tumor_cell_f1": 0.24193548387096775,
+    "training_time_sec": 41.643293619155884,
+    "total_params": 109444
+  },
+  {
+    "config": "+ SE Band Attention",
+    "val_accuracy": 0.707,
+    "val_precision": 0.6230983399617145,
+    "val_recall": 0.6290277777777777,
+    "val_f1_macro": 0.6253489803054266,
+    "tumor_cell_f1": 0.19607843137254902,
+    "training_time_sec": 52.614301919937134,
+    "total_params": 109901
+  },
+  {
+    "config": "+ SAM Loss",
+    "val_accuracy": 0.74,
+    "val_precision": 0.6697512952578167,
+    "val_recall": 0.665625,
+    "val_f1_macro": 0.6656816926382558,
+    "tumor_cell_f1": 0.2569832402234637,
+    "training_time_sec": 52.178287744522095,
+    "total_params": 109444
+  }
+]

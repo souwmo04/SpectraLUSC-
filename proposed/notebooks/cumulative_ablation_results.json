@@ -1,0 +1,42 @@
+{
+  "1. Baseline (SpectralFormer)": {
+    "val_accuracy": 0.717,
+    "val_precision": 0.6562615811124068,
+    "val_recall": 0.6554166666666666,
+    "val_f1_macro": 0.6503000713441228,
+    "tumor_cell_f1": 0.2533783783783784,
+    "training_time_sec": 47.924726724624634
+  },
+  "2. + SWA": {
+    "val_accuracy": 0.7246666666666667,
+    "val_precision": 0.657557014947518,
+    "val_recall": 0.652638888888889,
+    "val_f1_macro": 0.6545116043856258,
+    "tumor_cell_f1": 0.2800718132854578,
+    "training_time_sec": 32.86560916900635
+  },
+  "3. + SWA + SAM Loss": {
+    "val_accuracy": 0.726,
+    "val_precision": 0.6516311072927861,
+    "val_recall": 0.6613888888888888,
+    "val_f1_macro": 0.6508159514195926,
+    "tumor_cell_f1": 0.25384615384615383,
+    "training_time_sec": 46.563270807266235
+  },
+  "4. + SWA + SAM Loss + TTA": {
+    "val_accuracy": 0.728,
+    "val_precision": 0.6451047610610872,
+    "val_recall": 0.6461111111111111,
+    "val_f1_macro": 0.6346833902187302,
+    "tumor_cell_f1": 0.20489977728285078,
+    "training_time_sec": 40.70357894897461
+  },
+  "5. + SWA + SAM Loss + TTA + LoRA": {
+    "val_accuracy": 0.7443333333333333,
+    "val_precision": 0.6591185106357699,
+    "val_recall": 0.6600694444444444,
+    "val_f1_macro": 0.6540005609640992,
+    "tumor_cell_f1": 0.19753086419753085,
+    "training_time_sec": 117.00233697891235
+  }
+}

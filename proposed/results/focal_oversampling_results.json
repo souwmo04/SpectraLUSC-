@@ -1,0 +1,8 @@
+{
+  "step": "Focal Loss + Oversampling (targets Tumor Cell)",
+  "val_accuracy": 0.6163333333333333,
+  "val_f1": 0.5916754105316823,
+  "tumor_cell_f1": 0.2753623188405797,
+  "training_time_sec": 87.47923994064331,
+  "decision": "DISCARD/REVISE"
+}

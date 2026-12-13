@@ -1,0 +1,12 @@
+{
+  "step": "Step 3 - Cross-Spectral Attention (FIXED init)",
+  "modules_added": "Cross-Spectral Attention (identity-init fix applied)",
+  "val_accuracy": 0.6996666666666667,
+  "val_precision": 0.6483756313880267,
+  "val_recall": 0.6670138888888889,
+  "val_f1": 0.6521553302634719,
+  "tumor_cell_f1": 0.32471264367816094,
+  "training_time_sec": 57.969679832458496,
+  "total_params": 113829,
+  "decision": "DISCARD/REVISE"
+}

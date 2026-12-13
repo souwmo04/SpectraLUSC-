@@ -1,0 +1,24 @@
+{
+  "model": "SSFTT",
+  "patch_size_note": "Cropped from 25x25 to 15x15 internally (literature-optimal patch size)",
+  "without_augmentation": {
+    "best_val_acc": 0.6926666666666667,
+    "test_accuracy": 0.6535714285714286,
+    "test_precision": 0.6123840591134959,
+    "test_recall": 0.6261904761904762,
+    "test_f1": 0.6063729884873368,
+    "tumor_cell_f1": 0.3365,
+    "training_time_sec": 146.41227626800537,
+    "total_params": 203060,
+    "model_size_mb": 0.7746124267578125
+  },
+  "with_augmentation": {
+    "best_val_acc": 0.676,
+    "test_accuracy": 0.6811428571428572,
+    "test_precision": 0.6120489199379335,
+    "test_recall": 0.619375,
+    "test_f1": 0.6144414521082124,
+    "tumor_cell_f1": 0.2739,
+    "training_time_sec": 276.6396608352661
+  }
+}

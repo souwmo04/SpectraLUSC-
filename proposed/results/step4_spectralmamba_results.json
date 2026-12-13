@@ -1,0 +1,12 @@
+{
+  "step": "Step 4 - SpectralMamba Backbone (parallel comparison)",
+  "modules_added": "Replaces Transformer with pure-PyTorch selective state-space blocks",
+  "val_accuracy": 0.6996666666666667,
+  "val_precision": 0.6376805149155926,
+  "val_recall": 0.631875,
+  "val_f1": 0.6323245054616708,
+  "tumor_cell_f1": 0.21939586645468998,
+  "training_time_sec": 231.84295272827148,
+  "total_params": 82244,
+  "recommendation": "Transformer backbone (more accurate)"
+}

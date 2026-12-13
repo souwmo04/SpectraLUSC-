@@ -1,0 +1,34 @@
+{
+  "model": "SSFTT",
+  "config": {
+    "epochs_max": 50,
+    "patience": 10,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "optimizer": "Adam",
+    "loss": "Weighted CrossEntropy",
+    "seed": 42,
+    "patch_crop": "25x25 -> 15x15 (center crop)"
+  },
+  "without_augmentation": {
+    "best_val_acc": 0.589,
+    "test_accuracy": 0.5782857142857143,
+    "test_precision": 0.5898447369741144,
+    "test_recall": 0.6155357142857143,
+    "test_f1": 0.545569003907014,
+    "tumor_cell_f1": 0.3389250256761383,
+    "training_time_sec": 109.98048686981201,
+    "total_params": 201524,
+    "model_size_mb": 0.7687530517578125
+  },
+  "with_augmentation": {
+    "best_val_acc": 0.64,
+    "test_accuracy": 0.6325714285714286,
+    "test_precision": 0.6059949335356042,
+    "test_recall": 0.6383928571428571,
+    "test_f1": 0.5992281499010572,
+    "tumor_cell_f1": 0.34306569343065696,
+    "training_time_sec": 368.08146810531616
+  }
+}

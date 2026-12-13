@@ -1,0 +1,15 @@
+{
+  "plain_spectralformer": {
+    "val_accuracy": 0.717,
+    "val_f1_macro": 0.6503000713441228,
+    "tumor_cell_f1": 0.2533783783783784,
+    "training_time_sec": 58.04361891746521
+  },
+  "spectralformer_swa_sam_tta": {
+    "val_accuracy": 0.7556666666666667,
+    "val_f1_macro": 0.6799871837343023,
+    "tumor_cell_f1": 0.29583333333333334,
+    "training_time_sec": 55.673534631729126
+  },
+  "decision": "KEEP (combo improves over plain)"
+}

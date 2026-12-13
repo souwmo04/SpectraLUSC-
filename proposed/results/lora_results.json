@@ -1,0 +1,12 @@
+{
+  "step": "LoRA Fine-tuning (feedforward layers, rank=8)",
+  "val_accuracy": 0.7276666666666667,
+  "val_f1": 0.6590038289844407,
+  "tumor_cell_f1": 0.2561576354679803,
+  "total_params": 115588,
+  "trainable_params": 6532,
+  "trainable_fraction_pct": 5.651105651105651,
+  "training_time_sec": 35.27,
+  "decision": "KEEP - matches baseline accuracy at 5.65% trainable parameters",
+  "citation": "Following LoRA fine-tuning approach used for DINOv3 adaptation to histopathology (Balezo et al., MIDOG 2025)"
+}

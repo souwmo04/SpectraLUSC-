@@ -1,0 +1,8 @@
+{
+  "best_config": "+ SAM Loss",
+  "test_accuracy": 0.6874285714285714,
+  "test_precision": 0.6363124483079117,
+  "test_recall": 0.6602678571428571,
+  "test_f1_macro": 0.6426237406696572,
+  "test_tumor_cell_f1": 0.3680188124632569
+}
