@@ -16,3 +16,5 @@ venv/
 *.tex
 *.bib
 *.pdf
+cv/runs/
+*.pt
