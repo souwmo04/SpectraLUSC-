@@ -53,6 +53,24 @@ def load(run_dir):
         runs[cfg][s].append(d)
         b = best_bias(d["val_proba"], d["val_y"])
         runs[cfg + "+adj"][s].append({**d, "test_proba": adjust(d["test_proba"], b), "bias": b})
+
+    # Seed ensemble ("+ens"): average the softmax outputs of all seeds per fold, scored as one run.
+    for cfg in [c for c in list(runs) if not c.endswith("+adj")]:
+        seeds = sorted(runs[cfg])
+        if len(seeds) < 2:
+            continue
+        by_fold = defaultdict(list)
+        for s in seeds:
+            for d in runs[cfg][s]:
+                by_fold[d["fold"]].append(d)
+        for f, ds in sorted(by_fold.items()):
+            if len(ds) != len(seeds):
+                continue
+            e = {**ds[0], "val_proba": np.mean([d["val_proba"] for d in ds], 0),
+                 "test_proba": np.mean([d["test_proba"] for d in ds], 0)}
+            runs[cfg + "+ens"][0].append(e)
+            b = best_bias(e["val_proba"], e["val_y"])
+            runs[cfg + "+ens+adj"][0].append({**e, "test_proba": adjust(e["test_proba"], b), "bias": b})
     return runs
 
 
@@ -92,7 +110,7 @@ def main():
         raise SystemExit(f"no runs in {run_dir}")
     rng = np.random.default_rng(0)
 
-    configs = [c for base in ORDER for c in (base, base + "+adj") if c in runs]
+    configs = [c for base in ORDER for c in (base, base + "+adj", base + "+ens", base + "+ens+adj") if c in runs]
     configs += sorted(set(runs) - set(configs))
     summary, patient_rows, patient_scores = [], [], {}
 
