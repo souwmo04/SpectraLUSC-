@@ -103,21 +103,23 @@ def plot_figure(summary, out):
     ring_area = np.array(summary["spatial"]["ring_area"])
     nshow = 10
     xs = np.arange(1, nshow + 1)
-    colors = {"TP": "#b2182b", "FN": "#ef8a62", "TN": "#2166ac"}
-    w = 0.27
-    for i, g in enumerate(["TP", "FN", "TN"]):
+    colors = {"TP": "#b2182b", "FN": "#ef8a62", "FP": "#67a9cf", "TN": "#2166ac"}
+    w = 0.2
+    for i, g in enumerate(["TP", "FN", "FP", "TN"]):
         if g not in groups:
             continue
         d = groups[g]
         m = 100 * np.array(d["share_mean"][:nshow])
         e = 100 * np.stack([m / 100 - np.array(d["share_lo"][:nshow]), np.array(d["share_hi"][:nshow]) - m / 100])
-        ax[0].bar(xs + (i - 1) * w, m, w, yerr=e, capsize=1, error_kw={"lw": 0.5}, color=colors[g],
-                  label={"TP": "Tumor (correct)", "FN": "Tumor missed", "TN": "Non-Tumor (correct)"}[g])
+        ax[0].bar(xs + (i - 1.5) * w, m, w, yerr=e, capsize=1, error_kw={"lw": 0.5}, color=colors[g],
+                  label={"TP": "Tumor (correct)", "FN": "Tumor missed", "FP": "false Tumor",
+                         "TN": "Non-Tumor (correct)"}[g])
     ax[0].set_xticks(xs)
     ax[0].set_xlabel("PCA component")
     ax[0].set_ylabel("share of |IG| (%)")
     ax[0].set_title("(a) Component importance, all folds", fontsize=7)
-    ax[0].legend(frameon=False, fontsize=6)
+    ax[0].set_ylim(0, 1.4 * ax[0].get_ylim()[1])
+    ax[0].legend(frameon=False, fontsize=6, ncol=2, loc="upper right")
     for kind, st, lab in (("top", "-o", "most important (val.)"), ("random", "--s", "random"),
                           ("bottom", ":^", "least important (val.)")):
         ax[1].plot(ks, [100 * dele[kind]["tumor_f1"][str(k)]["mean_drop"] if str(k) in dele[kind]["tumor_f1"] else dele[kind]["tumor_f1"][k]["mean_drop"] for k in ks], st, ms=2.5, lw=0.8, label=lab)
