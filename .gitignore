@@ -20,3 +20,6 @@ cv/runs/
 *.pt
 queue_log.txt
 xai_log.txt
+optionA_log.txt
+ft_log.txt
+ml_log.txt

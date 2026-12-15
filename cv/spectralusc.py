@@ -121,9 +121,11 @@ def sam_loss(features, labels, eps=1e-7):
 class PatchBatches:
     """Mini-batches from an index set of a float16 patch tensor (CPU or GPU)."""
 
-    def __init__(self, X, y, idx, batch_size, shuffle, device, seed=0, augment=False):
+    def __init__(self, X, y, idx, batch_size, shuffle, device, seed=0, augment=False,
+                 spec_aug=None):
         self.X, self.y, self.idx = X, y, torch.as_tensor(idx)
         self.bs, self.shuffle, self.device, self.augment = batch_size, shuffle, device, augment
+        self.spec_aug = spec_aug
         self.gen = torch.Generator().manual_seed(seed)
 
     def __len__(self):
@@ -138,6 +140,8 @@ class PatchBatches:
             yb = self.y[kx].to(self.device, non_blocking=True)
             if self.augment:
                 xb = random_flip_rotate(xb, self.gen)
+            if self.spec_aug:
+                xb = spectral_augment(xb, self.spec_aug, self.gen)
             yield xb, yb
 
 
@@ -149,6 +153,49 @@ def random_flip_rotate(x, gen):
         x = torch.flip(x, dims=[2])
     k = int(torch.randint(0, 4, (1,), generator=gen))
     return torch.rot90(x, k, dims=[1, 2]) if k else x
+
+
+def canonicalize_signs(X, img):
+    """Fix the arbitrary sign of every per-image PCA component, in place.
+
+    The patches were reduced with a PCA fitted separately on each image, so the sign of a
+    component is arbitrary and differs between images. For each image and component the
+    sign is chosen so that the component's skewness over the patch-centre pixels of that
+    image is positive. No labels are used; it is a per-image operation like the PCA itself.
+    Returns the number of (image, component) pairs that were flipped.
+    """
+    c = X.shape[1] // 2
+    flipped = 0
+    for i in np.unique(img):
+        k = torch.as_tensor(np.flatnonzero(img == i), device=X.device)
+        v = X[k, c, c, :].float()
+        v = v - v.mean(0)
+        skew = (v ** 3).mean(0)
+        sign = torch.where(skew < 0, -1.0, 1.0).to(X.dtype)
+        flipped += int((sign < 0).sum())
+        for j in range(0, len(k), 4096):
+            kk = k[j:j + 4096]
+            X[kk] = X[kk] * sign
+    return flipped
+
+
+def spectral_augment(x, mode, gen):
+    """Training augmentation on the PCA components of (B, H, W, bands).
+
+    mode "sign":  flip the sign of each component independently with p = 0.5 (per sample),
+                  so the model cannot rely on the arbitrary per-image PCA signs.
+    mode "scale": multiply each component by a random factor N(1, 0.1) and zero it with
+                  p = 0.1 (per sample), so the model does not rely on exact component scales.
+    """
+    b, nb = x.shape[0], x.shape[-1]
+    if mode == "sign":
+        f = torch.where(torch.rand(b, nb, generator=gen) < 0.5, -1.0, 1.0)
+    elif mode == "scale":
+        f = 1 + 0.1 * torch.randn(b, nb, generator=gen)
+        f = f * (torch.rand(b, nb, generator=gen) >= 0.1).float()
+    else:
+        raise ValueError(mode)
+    return x * f.to(x.device)[:, None, None, :]
 
 
 def tta_views(x):

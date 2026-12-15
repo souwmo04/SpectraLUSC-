@@ -10,6 +10,8 @@ Trainings per (fold, seed):
   sam        + SAM loss
   swa_sam    + SWA + SAM loss            (also evaluated with TTA -> config swa_sam_tta)
   lora       LoRA fine-tune of swa_sam   (evaluated with TTA -> config swa_sam_tta_lora)
+  ft         control for lora: the same extra training of swa_sam, but full fine-tuning of all
+             weights instead of LoRA (evaluated with TTA -> config swa_sam_tta_ft)
 
 For every run the script saves softmax probabilities for the validation and test patients
 (with and without TTA) in runs/<tag>/fold<f>_seed<s>_<config>.npz, plus one JSON line of
@@ -20,6 +22,8 @@ Usage (from this folder):
   python run_cv.py --data "E:/project/lung/cse465/pretrain model/patch_dataset"
   python run_cv.py --select acc --tag select_acc          # accuracy-based selection, for comparison
   python run_cv.py --quick                                # 2-minute smoke test
+  python run_cv.py --sign-canon --tag canon               # per-image PCA sign canonicalisation
+  python run_cv.py --spec-aug sign --tag signaug          # random component sign flips in training
 """
 import argparse
 import copy
@@ -40,7 +44,7 @@ FOLDS = [
     ([1, 6], 2),
     ([7, 8], 4),
 ]
-TRAININGS = ["baseline", "swa", "sam", "swa_sam", "lora"]
+TRAININGS = ["baseline", "swa", "sam", "swa_sam", "lora", "ft"]
 
 
 def load_patches(root, log):
@@ -77,6 +81,10 @@ def main():
     ap.add_argument("--batch-size", type=int, default=256)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--train-aug", action="store_true", help="random flips/rotations during training")
+    ap.add_argument("--sign-canon", action="store_true",
+                    help="fix per-image PCA component signs (positive skewness) before training")
+    ap.add_argument("--spec-aug", choices=["sign", "scale"], default=None,
+                    help="spectral augmentation of the PCA components during training")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--quick", action="store_true", help="tiny smoke test: 60 patches/image, 2 epochs")
     args = ap.parse_args()
@@ -98,6 +106,10 @@ def main():
         X, y, pid, img = X[keep], y[keep], pid[keep], img[keep]
         args.epochs, args.patience, args.seeds = 2, 2, args.seeds[:1]
         log(f"quick mode: {len(y)} patches")
+
+    if args.sign_canon:
+        log(f"sign canonicalisation: flipped {S.canonicalize_signs(X, img)} of "
+            f"{len(np.unique(img)) * X.shape[-1]} (image, component) pairs")
 
     device = torch.device(args.device)
     if device.type == "cuda":
@@ -121,30 +133,33 @@ def main():
         for seed in args.seeds:
             def loader(idx, shuffle):
                 return S.PatchBatches(X, y_t, idx, args.batch_size, shuffle, device, seed=seed,
-                                      augment=args.train_aug and shuffle)
+                                      augment=args.train_aug and shuffle,
+                                      spec_aug=args.spec_aug if shuffle else None)
 
             val_ld, test_ld = loader(va, False), loader(te, False)
             trained = {}
 
             for name in args.trainings:
                 outputs = ["swa_sam", "swa_sam_tta"] if name == "swa_sam" else \
-                          ["swa_sam_tta_lora"] if name == "lora" else [name]
+                          ["swa_sam_tta_lora"] if name == "lora" else \
+                          ["swa_sam_tta_ft"] if name == "ft" else [name]
                 files = [out / f"fold{f}_seed{seed}_{c}.npz" for c in outputs]
                 if all(p.exists() for p in files) and name != "swa_sam":
                     log(f"skip fold {f} seed {seed} {name} (done)")
                     continue
 
                 S.seed_all(seed)
-                if name == "lora":
+                if name in ("lora", "ft"):
                     base = trained.get("swa_sam")
                     if base is None:
                         ck = out / f"fold{f}_seed{seed}_swa_sam.pt"
                         if not ck.exists():
-                            log(f"lora needs swa_sam weights for fold {f} seed {seed}; skipped")
+                            log(f"{name} needs swa_sam weights for fold {f} seed {seed}; skipped")
                             continue
                         base = S.SpectralFormer().to(device)
                         base.load_state_dict(torch.load(ck, map_location=device))
-                    model = S.add_lora(copy.deepcopy(base)).to(device)
+                    model = copy.deepcopy(base)
+                    model = (S.add_lora(model) if name == "lora" else model).to(device)
                 else:
                     if all(p.exists() for p in files):
                         base = S.SpectralFormer().to(device)
@@ -155,8 +170,8 @@ def main():
                         continue
                     model = S.SpectralFormer().to(device)
 
-                use_swa = name in ("swa", "swa_sam", "lora")
-                use_sam = name in ("sam", "swa_sam", "lora")
+                use_swa = name in ("swa", "swa_sam", "lora", "ft")
+                use_sam = name in ("sam", "swa_sam", "lora", "ft")
                 total, trainable = S.count_params(model)
                 tag = f"f{f} s{seed} {name}"
                 model, info = S.train(model, loader(tr, True), val_ld, y[va], cw, select=args.select,
@@ -167,7 +182,7 @@ def main():
                     torch.save(model.state_dict(), out / f"fold{f}_seed{seed}_swa_sam.pt")
 
                 for cfg in outputs:
-                    tta = cfg.endswith("tta") or cfg.endswith("tta_lora")
+                    tta = "tta" in cfg
                     p_val = S.predict_proba(model, val_ld, tta=tta)
                     p_test = S.predict_proba(model, test_ld, tta=tta)
                     np.savez_compressed(out / f"fold{f}_seed{seed}_{cfg}.npz",
